@@ -2,8 +2,20 @@
 
 **Real-time coercion shield for scam calls.** It detects the *pressure* in a call (fake authority, threats, isolation, money demands), not just the number, then interrupts it and alerts a trusted family guardian.
 
-Innovate India 2026 · Cybersecurity & Digital Safety · Built solo by **[PRAGATI SINGH]**, [THAPAR UNIVERSITY]
-**Live demo:** [LINK] · **Demo video:** [LINK]
+Innovate India 2026 · Cybersecurity & Digital Safety · Built solo by **Pragati Singh**, Thapar University
+**Live demo:** https://prag-x.github.io/YOUR-REPO-NAME/ · **Demo video:** PASTE-YOUR-VIDEO-LINK-HERE
+
+## Screenshots
+| Home | Scam alert |
+|---|---|
+| ![Kavach Call home screen with consent, scenarios and live microphone](screenshots/01-home.png) | ![Full-screen cooling-off warning in English, Hindi and Punjabi](screenshots/02-alert.png) |
+
+![Dashboard: live captions, Panic Score, stage tracker, explanation and the guardian's Telegram alert](screenshots/03-dashboard.png)
+
+## Try it in 60 seconds
+1. Tick the **consent** box.
+2. Pick **Digital-arrest scam (Hinglish)** and press **Play simulated call**.
+3. Watch the alert fire at 0:20, **before** the caller asks for money. Then play **GENUINE: bank EMI reminder** to see it stay green, and press **Run all scripted calls** at the bottom.
 
 ## Run it (2 minutes, Python 3.9+, no installs)
 ```bash
@@ -13,11 +25,12 @@ python3 test_engine.py       # unit tests
 The page shows **"Backend connected"** when the server is running. Without it (for example on GitHub Pages) the same page runs in browser-only mode.
 
 ## Real Telegram alerts (optional)
-1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
-2. Send any message to your new bot.
-3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `"chat":{"id": ...}`.
-4. `cp .env.example .env` and fill in `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then restart.
-The badge changes to "Telegram live", and an alert is delivered to your chat when a scam call crosses the threshold. Without keys it runs in dry-run mode.
+1. In Telegram, open **@BotFather**, send `/newbot`, choose a name and a username ending in `bot`, and copy the **token** it gives you.
+2. Open your new bot and press **Start** (the person who should receive alerts must do this, otherwise the bot cannot message them).
+3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` (replace `<TOKEN>` with your token) and copy the number after `"chat":{"id":`.
+4. Run `cp .env.example .env`, put both values in `.env` (no quotes, no spaces), and restart `python3 server.py`.
+5. The page badge changes to **"Telegram live"**. Never commit `.env`; it is listed in `.gitignore`.
+Without keys, alerts run in dry-run mode.
 
 ## Architecture
 `Web Speech API / scripted call → PII masking → POST /api/analyze (engine.py) → stage tracker + Panic Score → cooling-off screen → POST /api/alert → Telegram`
